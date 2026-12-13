@@ -1,13 +1,66 @@
 // Chalaak Buddhi, multi-device. Host browser = game server (PeerJS/WebRTC).
-const Q=[
- [1,"Bharat ki capital kya hai?",["Mumbai","New Delhi"],1],
- [1,"Duniya ka sabse bada ocean kaunsa hai?",["Atlantic Ocean","Pacific Ocean"],1],
- [1,"Ek week mein kitne days hote hain?",["5","7"],1],
- [2,"Human body mein blood pump karne wala organ kaunsa hai?",["Lungs","Liver","Heart"],2],
- [2,"Solar system ka sabse bada planet kaunsa hai?",["Earth","Jupiter","Mars"],1],
- [2,"Computer ka brain kise kaha jata hai?",["Monitor","Keyboard","CPU"],2],
- [3,"Light ki speed vacuum mein approximately kitni hoti hai?",["30,000 km/s","1,50,000 km/s","3,00,000 km/s","5,00,000 km/s"],2]
-].map(([level,text,o,answer])=>({level,text,options:[...o,"SNATCH"],answer}));
+// Question bank: [text, correct, [wrong options...]]. Each game picks fresh ones; seen ones are remembered on the host device.
+const BANK={
+1:[
+ ["Bharat ki capital kya hai?","New Delhi",["Mumbai","Kolkata","Chennai"]],
+ ["Duniya ka sabse bada ocean kaunsa hai?","Pacific Ocean",["Atlantic Ocean","Indian Ocean"]],
+ ["Ek week mein kitne days hote hain?","7",["5","6","10"]],
+ ["Bharat ka national animal kaunsa hai?","Tiger",["Lion","Elephant","Leopard"]],
+ ["Taj Mahal kis shehar mein hai?","Agra",["Jaipur","Delhi","Lucknow"]],
+ ["Ek saal mein kitne months hote hain?","12",["10","11","13"]],
+ ["Suraj kis direction mein ugta hai?","East",["West","North","South"]],
+ ["Bharat ka national bird kaunsa hai?","Peacock",["Parrot","Crow","Sparrow"]],
+ ["Paani ka chemical formula kya hai?","H2O",["CO2","O2","NaCl"]],
+ ["Bharat ke pehle Prime Minister kaun the?","Jawaharlal Nehru",["Mahatma Gandhi","Sardar Patel","Lal Bahadur Shastri"]],
+ ["Independence Day Bharat mein kab manaya jata hai?","15 August",["26 January","2 October","14 November"]],
+ ["Cricket team mein ek side ke kitne players khelte hain?","11",["9","12","15"]],
+ ["Rainbow mein kitne colours hote hain?","7",["5","6","9"]],
+ ["Sabse tez daudne wala land animal kaunsa hai?","Cheetah",["Lion","Horse","Tiger"]]
+],
+2:[
+ ["Human body mein blood pump karne wala organ kaunsa hai?","Heart",["Lungs","Liver","Kidney"]],
+ ["Solar system ka sabse bada planet kaunsa hai?","Jupiter",["Earth","Mars","Saturn"]],
+ ["Computer ka brain kise kaha jata hai?","CPU",["Monitor","Keyboard","Mouse"]],
+ ["Gold ka chemical symbol kya hai?","Au",["Ag","Gd","Go"]],
+ ["Bharat ka national flower kaunsa hai?","Lotus",["Rose","Marigold","Jasmine"]],
+ ["Duniya ka sabse bada hot desert kaunsa hai?","Sahara",["Thar","Gobi","Kalahari"]],
+ ["Mona Lisa ki painting kisne banayi?","Leonardo da Vinci",["Michelangelo","Pablo Picasso","Van Gogh"]],
+ ["Plants photosynthesis mein kaunsi gas lete hain?","Carbon dioxide",["Oxygen","Nitrogen","Hydrogen"]],
+ ["Sabse chhota prime number kaunsa hai?","2",["1","3","5"]],
+ ["HTML ka full form kya hai?","HyperText Markup Language",["High Text Machine Language","HyperTool Markup Language","Home Text Markup Language"]],
+ ["Mount Everest kis mountain range mein hai?","Himalaya",["Alps","Andes","Rockies"]],
+ ["Adult human body mein kitni haddiyan (bones) hoti hain?","206",["108","300","256"]],
+ ["Red Planet kise kaha jata hai?","Mars",["Venus","Mercury","Saturn"]],
+ ["Area ke hisaab se Bharat ka sabse bada rajya kaunsa hai?","Rajasthan",["Madhya Pradesh","Maharashtra","Uttar Pradesh"]],
+ ["Chess board par total kitne squares hote hain?","64",["32","81","100"]]
+],
+3:[
+ ["Light ki speed vacuum mein approximately kitni hoti hai?","3,00,000 km/s",["30,000 km/s","1,50,000 km/s","5,00,000 km/s"]],
+ ["Hawa mein sound ki speed approximately kitni hoti hai?","343 m/s",["150 m/s","1,500 m/s","3,000 m/s"]],
+ ["Avogadro number approximately kitna hota hai?","6.022 x 10^23",["6.022 x 10^21","3.14 x 10^23","9.8 x 10^23"]],
+ ["Bharat ka pehla satellite kaunsa tha?","Aryabhata",["Bhaskara","INSAT-1A","Rohini"]],
+ ["Chandrayaan-3 Chand par kis saal land hua?","2023",["2019","2021","2024"]],
+ ["Periodic table mein atomic number 6 kis element ka hai?","Carbon",["Nitrogen","Oxygen","Boron"]],
+ ["DNA ka full form kya hai?","Deoxyribonucleic Acid",["Deoxyribose Nitric Acid","Dinitro Ribo Acid","Deoxyribonuclear Acid"]],
+ ["Paani ka boiling point Kelvin mein kitna hota hai?","373 K",["273 K","100 K","473 K"]],
+ ["Earth par gravity ki value approximately kitni hoti hai?","9.8 m/s2",["8.9 m/s2","10.8 m/s2","6.7 m/s2"]]
+]};
+const NEED={1:[3,1],2:[3,2],3:[1,3]}; // [questions, wrong options] per level
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildQ(mark){
+ let seen=[];try{seen=JSON.parse(localStorage.getItem("cb_seen")||"[]")}catch(e){}
+ const out=[];
+ [1,2,3].forEach(l=>{
+  const[n,w]=NEED[l];let pool=BANK[l].filter(b=>!seen.includes(b[0]));
+  if(pool.length<n){seen=seen.filter(id=>!BANK[l].some(b=>b[0]===id));pool=BANK[l]} // bank khatam: is level ka cycle reset
+  shuffle(pool).slice(0,n).forEach(([text,right,wrong])=>{
+   const opts=shuffle([right,...shuffle(wrong).slice(0,w)]);
+   out.push({level:l,text,options:[...opts,"SNATCH"],answer:opts.indexOf(right)});seen.push(text)});
+ });
+ if(mark)try{localStorage.setItem("cb_seen",JSON.stringify(seen))}catch(e){}
+ return out;
+}
+let Q=buildQ(false);
 const ZERO_ON_EXIT=true; // PDF page 16: 0-0 after BOTH EXIT
 
 function judge(kinds,scores){
@@ -84,7 +137,7 @@ function view(s){
 }
 function broadcast(){conns.forEach((c,s)=>c&&c.open&&c.send(view(s)));const prev=S;S=view(-1);sounds(prev);render()}
 function hostAct(a){
- if(a==="start"&&G.phase==="lobby"&&conns.every(c=>c&&c.open)){const n=G.names;G=newGame("lock");G.names=n;broadcast()}
+ if(a==="start"&&G.phase==="lobby"&&conns.every(c=>c&&c.open)){Q=buildQ(true);const n=G.names;G=newGame("lock");G.names=n;broadcast()}
  else if(a==="reveal"&&G.phase==="lock"&&!G.picks.includes(null)){G.phase="suspense";broadcast();timer=setTimeout(showResult,1300)}
  else if(a==="next"&&G.phase==="shown"){
   if(G.out||G.i===Q.length-1){G.phase="end";return broadcast()}

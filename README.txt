@@ -13,4 +13,5 @@ Notes
 - Sab devices ko internet chahiye (PeerJS signalling + fonts). Game data devices ke beech seedha jata hai.
 - Host ka tab khula rehna chahiye. Host refresh kare to room khatam, naya code banega.
 - Contestant ka connection toot jaye to "Reconnect" dabayein (wahi naam/code/seat).
+- Har game mein questions random chune jate hain (script.js ke BANK mein apne questions bhi jod sakte hain). Host device par yaad rehta hai kaun se aa chuke, jab tak bank khatam na ho repeat nahi hote.
 - Sahi jawab sirf host ko bheja jata hai ("Show Answer Key" button se). Reveal tak contestants ke device par nahi aata.
