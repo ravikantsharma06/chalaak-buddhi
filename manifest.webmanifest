@@ -9,16 +9,13 @@
   "orientation": "portrait",
   "background_color": "#17072f",
   "theme_color": "#4a1d96",
-  "categories": [
-    "games",
-    "education"
-  ],
+  "categories": ["games", "education"],
   "icons": [
     {
-      "src": "/icons/chalaak-buddhi.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icons/chalaak-buddhi.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
