@@ -6,7 +6,7 @@
   "scripts": {
     "start": "npx serve .",
     "prepare:web": "node scripts/prepare-web.mjs",
-    "build:android": "npm run prepare:web && npx capacitor-assets generate --android && (test -d android || npx cap add android) && npx cap sync android",
+    "build:android": "npm run prepare:web && (test -d android || npx cap add android) && npx capacitor-assets generate --android && npx cap sync android",
     "cap:open": "npx cap open android"
   },
   "dependencies": {
