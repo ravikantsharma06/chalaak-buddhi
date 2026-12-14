@@ -1,0 +1,11 @@
+{
+  "appId": "com.chalaakbuddhi.app",
+  "appName": "Chalaak Buddhi",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
