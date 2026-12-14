@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Chalaak Buddhi",
+  "short_name": "Chalaak Buddhi",
+  "description": "Where knowledge meets strategy",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17072f",
+  "theme_color": "#4a1d96",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icons/chalaak-buddhi.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
