@@ -5,9 +5,9 @@
   "description": "Chalaak Buddhi multiplayer game web and Android app",
   "scripts": {
     "start": "npx serve .",
-    "cap:sync": "cap sync android",
-    "cap:open": "cap open android",
-    "cap:run": "cap run android"
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "build:android": "npm run prepare:web && (test -d android || npx cap add android) && npx cap sync android",
+    "cap:open": "npx cap open android"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
