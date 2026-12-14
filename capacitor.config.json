@@ -1,7 +1,7 @@
 {
   "appId": "com.chalaakbuddhi.app",
   "appName": "Chalaak Buddhi",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   },
