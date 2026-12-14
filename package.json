@@ -1,0 +1,20 @@
+{
+  "name": "chalaak-buddhi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chalaak Buddhi multiplayer game web and Android app",
+  "scripts": {
+    "start": "npx serve .",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "cap:run": "cap run android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/assets": "^3.0.5"
+  }
+}
