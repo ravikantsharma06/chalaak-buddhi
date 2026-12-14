@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chalaak Buddhi: Multi-Device</title><link rel="icon" href="data:,">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a1d96">
+<meta name="description" content="Chalaak Buddhi — Where knowledge meets strategy. Play the multiplayer strategy quiz game.">
+<title>Chalaak Buddhi</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icons/chalaak-buddhi.svg">
+<link rel="apple-touch-icon" href="/icons/chalaak-buddhi.svg">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bangers&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
 <div class="lights"></div>
-<header><b class="logo">CHALAAK BUDDHI</b><span id="status"></span><button id="sound">Sound: On</button></header>
+<header><b class="logo">CHALAAK BUDDHI</b><span id="status"></span><div class="header-actions"><button id="installApp" hidden>Install App</button><button id="sound">Sound: On</button></div></header>
 <section id="home">
  <h1>CHALAAK<br>BUDDHI</h1><p class="ribbon">3 LEVELS OF SNATCH</p>
  <div class="cards">
@@ -15,4 +25,6 @@
 </section>
 <main id="app" hidden></main>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="script.js"></script></body></html>
+<script src="/script.js"></script>
+<script src="/app-install.js"></script>
+</body></html>
