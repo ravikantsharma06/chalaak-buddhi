@@ -49,3 +49,6 @@ select{display:block;width:100%;font:700 18px 'Baloo 2';padding:8px;background:#
 
 /* Native app safe-area and install control */
 body{padding-top:env(safe-area-inset-top);padding-bottom:max(30px,env(safe-area-inset-bottom))}.header-actions{display:flex;align-items:center;gap:8px}@media(max-width:460px){header{flex-wrap:wrap}.header-actions{margin-left:auto}#installApp{font-size:13px;padding:7px 12px}}
+
+/* Display the original app logo in the header */
+header .logo{display:block;width:68px;height:68px;object-fit:contain;flex:0 0 auto}
